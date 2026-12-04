@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Catálogo de Destinos - HuilaTour Conecta</title>
+  <link rel="stylesheet" href="../../assets/css/destinos.css">
+</head>
+<body>
+  <!-- Encabezado principal del catálogo -->
+  <header class="encabezado-catalogo">
+    <div class="contenedor-ancho">
+      <span class="etiqueta-marca">HuilaTour Conecta</span>
+      <h1>Catálogo de Atractivos Turísticos</h1>
+      <p class="subtitulo-catalogo">
+        Explora los destinos más representativos del Huila por categoría y descubre
+        experiencias naturales, miradores, gastronomía e historia regional.
+      </p>
+    </div>
+  </header>
+
+  <!-- Contenido principal: filtros y rejilla de destinos -->
+  <main class="contenedor-ancho contenido-principal">
+    <!-- Sección de filtros por categoría -->
+    <section class="seccion-filtros" aria-labelledby="titulo-filtros">
+      <div class="cabecera-filtros">
+        <h2 id="titulo-filtros" class="titulo-seccion">Filtrar por categoría</h2>
+        <p id="contador-resultados" class="contador-resultados" aria-live="polite">
+          Mostrando todos los destinos
+        </p>
+      </div>
+
+      <div
+        id="barra-filtros"
+        class="barra-filtros"
+        role="group"
+        aria-label="Categorías de atractivos turísticos"
+      >
+        <button
+          type="button"
+          class="btn-filtro esta-activo"
+          data-categoria="todas"
+          aria-pressed="true"
+        >
+          Todas
+        </button>
+        <button
+          type="button"
+          class="btn-filtro"
+          data-categoria="ecoturismo"
+          aria-pressed="false"
+        >
+          Ecoturismo
+        </button>
+        <button
+          type="button"
+          class="btn-filtro"
+          data-categoria="miradores"
+          aria-pressed="false"
+        >
+          Miradores
+        </button>
+        <button
+          type="button"
+          class="btn-filtro"
+          data-categoria="gastronomia"
+          aria-pressed="false"
+        >
+          Gastronomía
+        </button>
+        <button
+          type="button"
+          class="btn-filtro"
+          data-categoria="historia"
+          aria-pressed="false"
+        >
+          Historia
+        </button>
+      </div>
+    </section>
+
+    <!-- Sección de tarjetas de destinos -->
+    <section class="seccion-catalogo" aria-labelledby="titulo-catalogo">
+      <h2 id="titulo-catalogo" class="solo-lectores">Listado de destinos turísticos</h2>
+      <div id="lista-destinos" class="rejilla-destinos"></div>
+      <p id="mensaje-vacio" class="mensaje-vacio" hidden>
+        No se encontraron atractivos turísticos para la categoría seleccionada.
+      </p>
+    </section>
+  </main>
+
+  <script src="../../assets/js/catalogo-destinos.js"></script>
+</body>
+</html>

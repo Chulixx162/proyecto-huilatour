@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inicio de Sesión - HuilaTour Conecta</title>
+  <link rel="stylesheet" href="../../assets/css/inicio-sesion.css">
+</head>
+<body>
+  <!-- Contenedor principal de autenticación y control de acceso por rol -->
+  <main class="contenedor-sesion">
+    <section
+      id="seccion-login"
+      class="tarjeta-sesion"
+      aria-labelledby="titulo-login"
+    >
+      <header class="encabezado-sesion">
+        <span class="etiqueta-marca">HuilaTour Conecta</span>
+        <h1 id="titulo-login">Iniciar Sesión</h1>
+        <p class="subtitulo-sesion">
+          Accede como Turista, Operador o Administrador según tu cuenta.
+        </p>
+      </header>
+
+      <form id="formulario-login" class="formulario-login" novalidate>
+        <div class="grupo-campo">
+          <label for="correo-login">Correo electrónico</label>
+          <input
+            type="email"
+            id="correo-login"
+            name="correo"
+            placeholder="ejemplo@huilatour.com"
+            autocomplete="email"
+            required
+          >
+          <span class="mensaje-error" id="error-correo-login" aria-live="polite"></span>
+        </div>
+
+        <div class="grupo-campo">
+          <label for="contrasena-login">Contraseña</label>
+          <input
+            type="password"
+            id="contrasena-login"
+            name="contrasena"
+            placeholder="Ingresa tu contraseña"
+            autocomplete="current-password"
+            required
+          >
+          <span
+            class="mensaje-error"
+            id="error-contrasena-login"
+            aria-live="polite"
+          ></span>
+        </div>
+
+        <button type="submit" id="btn-iniciar-sesion" class="btn-primario">
+          Ingresar
+        </button>
+
+        <p id="estado-login" class="mensaje-estado" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <section
+      id="panel-rol"
+      class="tarjeta-sesion oculto"
+      aria-labelledby="titulo-panel"
+    >
+      <header class="encabezado-panel">
+        <div>
+          <span id="etiqueta-rol" class="etiqueta-rol"></span>
+          <h2 id="titulo-panel">Panel de Acceso</h2>
+          <p id="saludo-usuario" class="subtitulo-sesion"></p>
+        </div>
+        <button type="button" id="btn-cerrar-sesion" class="btn-secundario">
+          Cerrar sesión
+        </button>
+      </header>
+
+      <div class="lista-vistas">
+        <article class="tarjeta-vista" data-vista="catalogo-destinos">
+          <h3>Catálogo de Destinos</h3>
+          <p>Explorar atractivos naturales, culturales y gastronómicos del Huila.</p>
+          <button type="button" class="btn-acceder" data-destino="catalogo-destinos">
+            Abrir vista
+          </button>
+        </article>
+
+        <article class="tarjeta-vista" data-vista="gestion-servicios">
+          <h3>Gestión de Servicios Turísticos</h3>
+          <p>Administrar información de contacto y oferta del operador.</p>
+          <button type="button" class="btn-acceder" data-destino="gestion-servicios">
+            Abrir vista
+          </button>
+        </article>
+
+        <article class="tarjeta-vista" data-vista="panel-administracion">
+          <h3>Administración del Sistema</h3>
+          <p>Gestionar usuarios, roles, operadores y reportes generales.</p>
+          <button type="button" class="btn-acceder" data-destino="panel-administracion">
+            Abrir vista
+          </button>
+        </article>
+      </div>
+
+      <p id="estado-acceso" class="mensaje-estado" role="status" aria-live="polite"></p>
+    </section>
+  </main>
+
+  <script src="../../assets/js/autenticacion-roles.js"></script>
+</body>
+</html>

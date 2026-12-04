@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Registro de Turistas - HuilaTour Conecta</title>
+  <link rel="stylesheet" href="../../assets/css/usuarios.css">
+</head>
+<body>
+  <!-- Contenedor principal del módulo de registro -->
+  <main class="contenedor-registro">
+    <section class="tarjeta-registro" aria-labelledby="titulo-registro">
+      <header class="encabezado-registro">
+        <span class="etiqueta-marca">HuilaTour Conecta</span>
+        <h1 id="titulo-registro">Registro de Turistas</h1>
+        <p class="subtitulo-registro">
+          Crea tu cuenta para descubrir destinos naturales, culturales y gastronómicos del Huila.
+        </p>
+      </header>
+
+      <form id="formulario-registro" class="formulario-registro" novalidate>
+        <div class="grupo-campo">
+          <label for="nombre-turista">Nombre completo</label>
+          <input
+            type="text"
+            id="nombre-turista"
+            name="nombre"
+            placeholder="Ej. Laura Sofía Méndez"
+            autocomplete="name"
+            required
+          >
+          <span class="mensaje-error" id="error-nombre" aria-live="polite"></span>
+        </div>
+
+        <div class="grupo-campo">
+          <label for="correo-turista">Correo electrónico</label>
+          <input
+            type="email"
+            id="correo-turista"
+            name="correo"
+            placeholder="ejemplo@correo.com"
+            autocomplete="email"
+            required
+          >
+          <span class="mensaje-error" id="error-correo" aria-live="polite"></span>
+        </div>
+
+        <div class="fila-doble">
+          <div class="grupo-campo">
+            <label for="pais-turista">País de origen</label>
+            <select id="pais-turista" name="pais" required>
+              <option value="">Selecciona un país</option>
+              <option value="Colombia">Colombia</option>
+              <option value="Estados Unidos">Estados Unidos</option>
+              <option value="España">España</option>
+              <option value="México">México</option>
+              <option value="Otro">Otro</option>
+            </select>
+            <span class="mensaje-error" id="error-pais" aria-live="polite"></span>
+          </div>
+
+          <div class="grupo-campo">
+            <label for="idioma-turista">Idioma preferido</label>
+            <select id="idioma-turista" name="idioma" required>
+              <option value="">Selecciona un idioma</option>
+              <option value="es">Español</option>
+              <option value="en">Inglés</option>
+              <option value="fr">Francés</option>
+              <option value="pt">Portugués</option>
+            </select>
+            <span class="mensaje-error" id="error-idioma" aria-live="polite"></span>
+          </div>
+        </div>
+
+        <div class="grupo-campo">
+          <label for="contrasena-turista">Contraseña</label>
+          <input
+            type="password"
+            id="contrasena-turista"
+            name="contrasena"
+            placeholder="Mínimo 8 caracteres"
+            autocomplete="new-password"
+            minlength="8"
+            required
+          >
+          <span class="mensaje-error" id="error-contrasena" aria-live="polite"></span>
+        </div>
+
+        <button type="submit" id="btn-registrar" class="btn-primario">
+          Crear cuenta de turista
+        </button>
+
+        <p id="mensaje-estado" class="mensaje-estado" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+  </main>
+
+  <script src="../../assets/js/registro-turista.js"></script>
+</body>
+</html>
